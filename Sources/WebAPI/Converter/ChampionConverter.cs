@@ -12,5 +12,10 @@ namespace WebAPI.Converter
                 Bio = champion.Bio,
             };
         }
+
+        public static Champion toModel(this ChampionDTO champion)
+        {
+            return new Champion(champion.Name,champion.Bio);
+        }
     }
 }

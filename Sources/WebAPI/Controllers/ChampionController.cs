@@ -22,15 +22,40 @@ namespace WebAPI.Controllers
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-                var list = await championsManager.GetItems(0, await championsManager.GetNbItems());
-
-                return Ok(list.Select(champion => champion?.toDTO()));
+             var list = await championsManager.GetItems(0, await championsManager.GetNbItems());
+             return Ok(list.Select(champion => champion?.toDTO()));
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById()
+        [HttpGet("{name}")]
+        public async Task<IActionResult> GetById(string name)
         {
-            throw new NotImplementedException();
+            var championSelected = await championsManager.GetItemsByName(name,0, await championsManager.GetNbItemsByName(name),null);
+            return Ok(championSelected.Select(c => c?.toDTO()));
+        }
+
+        [HttpPost("{champion}")]
+        public async Task<IActionResult> Post(ChampionDTO champion)
+        {
+            var championToCreate = champion.toModel();
+            await championsManager.AddItem(championToCreate);
+            return Ok(championToCreate?.toDTO());
+        }
+
+        [HttpDelete("{champion}")]
+        public async Task<IActionResult> Delete(ChampionDTO champion)
+        {
+            var championToDelete = champion.toModel();
+            //faire recherche pour voir si champion existe
+            await championsManager.DeleteItem(championToDelete);
+            return Ok();
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> Update(string name, ChampionDTO champion)
+        {
+            //await championsManager.UpdateItem(championOld?.toModel(), championNew?.toModel());
+            //return Ok(championNew);
+            return Ok();
         }
 
         // GET: ChampionController
