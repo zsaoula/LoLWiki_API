@@ -8,6 +8,6 @@ namespace ModelEFLink
 {
     public static class Extensions
     {
-        public static 
+        
     }
 }

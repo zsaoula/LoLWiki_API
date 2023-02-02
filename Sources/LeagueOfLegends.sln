@@ -31,7 +31,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnitTestsSQLiteInMemoryStub
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ModelEFLink", "ModelEFLink", "{96D88256-85BC-41B4-9820-26930E3E6B04}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModelEFLink", "ModelEFLink\ModelEFLink.csproj", "{5B2A5A2E-89D1-46A6-95C3-41AE2E425CD9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ModelEFLink", "ModelEFLink\ModelEFLink.csproj", "{5B2A5A2E-89D1-46A6-95C3-41AE2E425CD9}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebAPI", "WebAPI\WebAPI.csproj", "{1C45265D-0E82-4FBC-9BB6-10C8A1762E2A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsommationAPI", "ConsommationAPI\ConsommationAPI.csproj", "{F5435180-B934-4FDA-9EA8-4230072296B9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -83,6 +87,14 @@ Global
 		{5B2A5A2E-89D1-46A6-95C3-41AE2E425CD9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5B2A5A2E-89D1-46A6-95C3-41AE2E425CD9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5B2A5A2E-89D1-46A6-95C3-41AE2E425CD9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C45265D-0E82-4FBC-9BB6-10C8A1762E2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C45265D-0E82-4FBC-9BB6-10C8A1762E2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C45265D-0E82-4FBC-9BB6-10C8A1762E2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C45265D-0E82-4FBC-9BB6-10C8A1762E2A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5435180-B934-4FDA-9EA8-4230072296B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5435180-B934-4FDA-9EA8-4230072296B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5435180-B934-4FDA-9EA8-4230072296B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5435180-B934-4FDA-9EA8-4230072296B9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

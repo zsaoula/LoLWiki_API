@@ -12,8 +12,43 @@ namespace ModelEFLink
             this.context = context;
         }
 
+        async public Task<int> GetNbItems() => context.champions.Count();
 
-        async public Task<int> GetNbItemsByCharacteristic(string charName) => context.champions.Count();
+        async public Task<int> GetNbItemsByCharacteristic(string charName)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<IEnumerable<Champion>> GetItems(int index, int count, string? orderingPropertyName = null, bool descending = false)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<int> GetNbItemsByName(string substring)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<IEnumerable<Champion>> GetItemsByName(string substring, int index, int count, string? orderingPropertyName = null, bool descending = false)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<Champion> UpdateItem(Champion oldItem, Champion newItem)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<Champion> AddItem(Champion item)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<bool> DeleteItem(Champion item)
+        {
+            throw new NotImplementedException();
+        }
+
 
         async public Task<IEnumerable<Champion?>> GetItemsByCharacteristic(string charName, int index, int count, string? orderingPropertyName = null, bool descending = false)
         {
