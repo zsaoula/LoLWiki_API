@@ -41,6 +41,48 @@ namespace EntityFLib.Migrations
 
                     b.ToTable("champions");
                 });
+
+            modelBuilder.Entity("EntityFLib.SkinEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ChampionForeignKey")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<float>("Price")
+                        .HasColumnType("real");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChampionForeignKey");
+
+                    b.ToTable("skins");
+                });
+
+            modelBuilder.Entity("EntityFLib.SkinEntity", b =>
+                {
+                    b.HasOne("EntityFLib.ChampionEntity", "Champion")
+                        .WithMany("Skins")
+                        .HasForeignKey("ChampionForeignKey")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Champion");
+                });
+
+            modelBuilder.Entity("EntityFLib.ChampionEntity", b =>
+                {
+                    b.Navigation("Skins");
+                });
 #pragma warning restore 612, 618
         }
     }

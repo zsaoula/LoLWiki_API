@@ -33,7 +33,7 @@ namespace WebAPI.Controllers
             return Ok(championSelected.Select(c => c?.toDTO()));
         }
 
-        [HttpPost("{champion}")]
+        [HttpPost]
         public async Task<IActionResult> Post(ChampionDTO champion)
         {
             var championToCreate = champion.toModel();
@@ -51,86 +51,12 @@ namespace WebAPI.Controllers
         }
 
         [HttpPut]
-        public async Task<IActionResult> Update(string name, ChampionDTO champion)
+        public async Task<IActionResult> Update(string name, ChampionDTO championOld)
         {
-            //await championsManager.UpdateItem(championOld?.toModel(), championNew?.toModel());
-            //return Ok(championNew);
-            return Ok();
+            Champion championNew = new Champion(name,championOld.Bio);
+            await championsManager.UpdateItem(championOld?.toModel(), championNew);
+            return Ok(championNew);
         }
 
-        // GET: ChampionController
-        //public ActionResult Index()
-        //{
-        //    return View();
-        //}
-
-        // GET: ChampionController/Details/5
-        //public ActionResult Details(int id)
-        //{
-        //    return View();
-        //}
-
-        // GET: ChampionController/Create
-        //public ActionResult Create()
-        //{
-        //    return View();
-        //}
-
-        // POST: ChampionController/Create
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public ActionResult Create(IFormCollection collection)
-        //{
-        //    try
-        //    {
-        //        return RedirectToAction(nameof(Index));
-        //    }
-        //    catch
-        //    {
-        //        return View();
-        //    }
-        //}
-
-        // GET: ChampionController/Edit/5
-        //public ActionResult Edit(int id)
-        //{
-        //    return View();
-        //}
-
-        // POST: ChampionController/Edit/5
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public ActionResult Edit(int id, IFormCollection collection)
-        //{
-        //    try
-        //    {
-        //        return RedirectToAction(nameof(Index));
-        //    }
-        //    catch
-        //    {
-        //        return View();
-        //    }
-        //}
-
-        // GET: ChampionController/Delete/5
-        //public ActionResult Delete(int id)
-        //{
-        //    return View();
-        //}
-
-        // POST: ChampionController/Delete/5
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public ActionResult Delete(int id, IFormCollection collection)
-        //{
-        //    try
-        //    {
-        //        return RedirectToAction(nameof(Index));
-        //    }
-        //    catch
-        //    {
-        //        return View();
-        //    }
-        //}
     }
 }

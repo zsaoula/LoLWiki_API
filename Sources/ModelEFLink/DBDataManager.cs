@@ -1,5 +1,6 @@
 ﻿using EntityFLib;
 using Model;
+using static ModelEFLink.DBDataManager;
 
 namespace ModelEFLink
 {
@@ -14,9 +15,12 @@ namespace ModelEFLink
 
         async public Task<int> GetNbItems() => context.champions.Count();
 
-        async public Task<int> GetNbItemsByCharacteristic(string charName)
+        async public Task<int> GetNbItemsByCharacteristic(string charName) => context.champions.Where(c => c.Name.Equals(charName)).Count();
+
+        async public Task<Champion> AddItem(Champion item)
         {
-            throw new NotImplementedException();
+            context.champions.Add(item.toEntity());
+            return  item;
         }
 
         public Task<IEnumerable<Champion>> GetItems(int index, int count, string? orderingPropertyName = null, bool descending = false)
@@ -35,11 +39,6 @@ namespace ModelEFLink
         }
 
         public Task<Champion> UpdateItem(Champion oldItem, Champion newItem)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<Champion> AddItem(Champion item)
         {
             throw new NotImplementedException();
         }
