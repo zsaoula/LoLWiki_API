@@ -15,6 +15,7 @@ steps:
   - name: tests
     image: mcr.microsoft.com/dotnet/sdk:6.0
     commands:
+      - cd Sources/
       - dotnet restore LeagueOfLegends.sln
       - dotnet test LeagueOfLegends.sln --no-restore
     depends_on:
@@ -22,6 +23,7 @@ steps:
   - name: code-analysis
     image: hub.codefirst.iut.uca.fr/marc.chevaldonne/codefirst-dronesonarplugin-dotnet7
     commands:
+      - cd Sources/
       - dotnet restore LeagueOfLegends.sln
       - dotnet sonarscanner begin /k:EntityFLoL
         /d:sonar.host.url="https://codefirst.iut.uca.fr/sonar"  /d:sonar.coverageReportPaths="coveragereport/SonarQube.xml"
