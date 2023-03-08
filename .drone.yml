@@ -22,7 +22,7 @@ steps:
     depends_on:
       - build
   - name: code-analysis
-    image: hub.codefirst.iut.uca.fr/marc.chevaldonne/codefirst-dronesonarplugin-dotnet7
+    image: hub.codefirst.iut.uca.fr/thomas.bellembois/codefirst-dronesonarplugin-dotnet6
     commands:
       - cd Sources/
       - dotnet restore LeagueOfLegends.sln
