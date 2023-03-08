@@ -22,6 +22,8 @@ namespace WebAPI.Controllers
         [HttpGet]
         public async Task<IActionResult> Get()
         {
+            //si count > nb_max
+            //_logger.LogWarning + reaffecter count
              var list = await championsManager.GetItems(0, await championsManager.GetNbItems());
              return Ok(list.Select(champion => champion?.toDTO()));
         }
@@ -53,10 +55,22 @@ namespace WebAPI.Controllers
         [HttpPut]
         public async Task<IActionResult> Update(string name, ChampionDTO championOld)
         {
-            Champion championNew = new Champion(name,championOld.Bio);
-            await championsManager.UpdateItem(championOld?.toModel(), championNew);
+            Champion championOldModel = championOld.toModel();
+            Champion championNew = new Champion(name,championOldModel.Class,"","",championOldModel.Bio);
+            await championsManager.UpdateItem(championOldModel, championNew);
             return Ok(championNew);
         }
 
     }
 }
+
+//pagination pr filtrage --> query string
+//[FromQuery] string i = string.Empty() / = "" --> adresse API/fjh?name=jfh?bio=fjhgk
+
+//int index, int count, string name="", string age=""
+//à mettre index et count ds une class PageRequest
+//index et count ds getItems
+//nvl obj PageDTO
+
+
+//aps net core configuration

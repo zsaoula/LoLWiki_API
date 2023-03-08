@@ -1,132 +1,21 @@
 ﻿using EntityFLib;
 using Model;
-using static ModelEFLink.DBDataManager;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace ModelEFLink
 {
-    public class DBDataManager : IChampionsManager
+    public class DBDataManager : IDataManager
     {
-        private readonly LoLContext context;
+        public IChampionsManager ChampionsMgr => new DBChampionManager(new LoLContext());
 
-        public DBDataManager(LoLContext context)
-        {
-            this.context = context;
-        }
+        public ISkinsManager SkinsMgr => throw new NotImplementedException();
 
-        async public Task<int> GetNbItems() => context.champions.Count();
+        public IRunesManager RunesMgr => throw new NotImplementedException();
 
-        async public Task<int> GetNbItemsByCharacteristic(string charName) => context.champions.Where(c => c.Name.Equals(charName)).Count();
-
-        async public Task<Champion> AddItem(Champion item)
-        {
-            context.champions.Add(item.toEntity());
-            return  item;
-        }
-
-        public Task<IEnumerable<Champion>> GetItems(int index, int count, string? orderingPropertyName = null, bool descending = false)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<int> GetNbItemsByName(string substring)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<IEnumerable<Champion>> GetItemsByName(string substring, int index, int count, string? orderingPropertyName = null, bool descending = false)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<Champion> UpdateItem(Champion oldItem, Champion newItem)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<bool> DeleteItem(Champion item)
-        {
-            throw new NotImplementedException();
-        }
-
-
-        async public Task<IEnumerable<Champion?>> GetItemsByCharacteristic(string charName, int index, int count, string? orderingPropertyName = null, bool descending = false)
-        {
-            throw new NotImplementedException();
-        }
-
-        async public Task<int> GetNbItemsByClass(ChampionClass championClass)
-        {
-            throw new NotImplementedException();
-        }
-
-        async public Task<IEnumerable<Champion?>> GetItemsByClass(ChampionClass championClass, int index, int count, string? orderingPropertyName = null, bool descending = false)
-        {
-            throw new NotImplementedException();
-        }
-
-        async public Task<int> GetNbItemsBySkill(Skill? skill)
-        {
-            throw new NotImplementedException();
-        }
-
-        async public Task<IEnumerable<Champion?>> GetItemsBySkill(Skill? skill, int index, int count, string? orderingPropertyName = null, bool descending = false)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<int> GetNbItemsByRunePage(RunePage? runePage)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<IEnumerable<Champion?>> GetItemsByRunePage(RunePage? runePage, int index, int count, string? orderingPropertyName = null, bool descending = false)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<int> GetNbItemsBySkill(string skill)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<IEnumerable<Champion?>> GetItemsBySkill(string skill, int index, int count, string? orderingPropertyName = null, bool descending = false)
-        {
-            throw new NotImplementedException();
-        }
-
-        //public Task<int> GetNbItems()
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        //public Task<IEnumerable<Champion?>> GetItems(int index, int count, string? orderingPropertyName = null, bool descending = false)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        //public Task<int> GetNbItemsByName(string substring)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        //public Task<IEnumerable<Champion?>> GetItemsByName(string substring, int index, int count, string? orderingPropertyName = null, bool descending = false)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        //public Task<Champion?> UpdateItem(Champion? oldItem, Champion? newItem)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        //public Task<Champion?> AddItem(Champion? item)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
-        //public Task<bool> DeleteItem(Champion? item)
-        //{
-        //    throw new NotImplementedException();
-        //}
+        public IRunePagesManager RunePagesMgr => throw new NotImplementedException();
     }
 }

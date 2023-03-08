@@ -24,5 +24,10 @@ namespace ModelEFLink
             return new Champion(champion.Name, champion.Bio);
         }
 
+        public static IEnumerable<Champion> toModels(this IEnumerable<ChampionEntity?> champions)
+        {
+            return champions.Select(c => c.toModel());
+        }
+
     }
 }

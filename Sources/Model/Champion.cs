@@ -6,6 +6,7 @@ using System.Text;
 namespace Model;
 public class Champion : IEquatable<Champion>
 {
+    //rjt id
     public string Name
     {
         get => name;
@@ -68,7 +69,16 @@ public class Champion : IEquatable<Champion>
     public ImmutableHashSet<Skill> Skills => skills.ToImmutableHashSet();
     private HashSet<Skill> skills = new HashSet<Skill>();
 
-    internal bool AddSkin(Skin skin)
+    //pourquoi internal ?
+    //internal bool AddSkin(Skin skin)
+    //{
+    //    if (skins.Contains(skin))
+    //        return false;
+    //    skins.Add(skin);
+    //    return true;
+    //}
+
+    public bool AddSkin(Skin skin)
     {
         if (skins.Contains(skin))
             return false;

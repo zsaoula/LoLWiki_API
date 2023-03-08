@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Model;
 using StubLib;
 using WebAPI.Converter;
 
@@ -30,7 +31,7 @@ namespace WebAPI.Controllers
             var runeselected = await runesManager.GetItemsByName(name, 0, await runesManager.GetNbItemsByName(name), null);
             return Ok(runeselected.Select(c => c?.toDTO()));
         }
-
+        //from body
         [HttpPost]
         public async Task<IActionResult> Post(RuneDTO rune)
         {
@@ -39,21 +40,21 @@ namespace WebAPI.Controllers
             return Ok(runeToCreate?.toDTO());
         }
 
-        //[HttpDelete("{rune}")]
-        //public async Task<IActionResult> Delete(ChampionDTO champion)
-        //{
-        //    var championToDelete = champion.toModel();
-        //    //faire recherche pour voir si champion existe
-        //    await runesManager.DeleteItem(championToDelete);
-        //    return Ok();
-        //}
+        [HttpDelete("{rune}")]
+        public async Task<IActionResult> Delete(RuneDTO rune)
+        {
+            var runeToDelete = rune.toModel();
+            await runesManager.DeleteItem(runeToDelete);
+            return Ok();
+        }
 
-        //[HttpPut]
-        //public async Task<IActionResult> Update(string name, ChampionDTO championOld)
-        //{
-        //    Champion championNew = new Champion(name, championOld.Bio);
-        //    await runesManager.UpdateItem(championOld?.toModel(), championNew);
-        //    return Ok(championNew);
-        //}
+        [HttpPut]
+        public async Task<IActionResult> Update(string name, RuneDTO runeOld)
+        {
+            Rune runeOldModel = runeOld.toModel();
+            Rune runeNew = new Rune(name,runeOldModel.Family, runeOldModel.Description);
+            await runesManager.UpdateItem(runeOldModel, runeNew);
+            return Ok(runeNew);
+        }
     }
 }
