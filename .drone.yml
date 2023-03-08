@@ -28,8 +28,7 @@ steps:
         /d:sonar.login=$${PLUGIN_SONAR_TOKEN}
       - dotnet build LeagueOfLegends.sln -c Release --no-restore
       - dotnet test LeagueOfLegends.sln --logger trx --no-restore
-        /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura --collect
-        "XPlat Code Coverage"
+        /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura --collect "XPlat Code Coverage"
       - reportgenerator -reports:"**/coverage.cobertura.xml"
         -reporttypes:SonarQube -targetdir:"coveragereport"
       - dotnet publish LeagueOfLegends.sln -c Release --no-restore -o
