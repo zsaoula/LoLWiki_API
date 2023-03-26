@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Model;
+using ModelEFLink;
 using StubLib;
 using WebAPI.Converter;
+using WebAPI.DTO;
 
 namespace WebAPI.Controllers
 {
@@ -11,7 +13,15 @@ namespace WebAPI.Controllers
     {
         private StubData.RunesManager runesManager { get; set; } = new StubData.RunesManager(new StubData());
 
+        //private IRunesManager runesManager { get; set; }
+
         private readonly ILogger<ChampionController> _logger;
+
+        //public RuneController(ILogger<ChampionController> logger, IDataManager dataManager)
+        //{
+        //    _logger = logger;
+        //    runesManager = dataManager.RunesMgr;
+        //}
 
         public RuneController(ILogger<ChampionController> logger)
         {
@@ -26,7 +36,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpGet("{name}")]
-        public async Task<IActionResult> GetById(string name)
+        public async Task<IActionResult> GetByName(string name)
         {
             var runeselected = await runesManager.GetItemsByName(name, 0, await runesManager.GetNbItemsByName(name), null);
             return Ok(runeselected.Select(c => c?.toDTO()));

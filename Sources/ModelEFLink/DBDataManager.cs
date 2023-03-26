@@ -10,9 +10,9 @@ namespace ModelEFLink
 {
     public class DBDataManager : IDataManager
     {
-        public IChampionsManager ChampionsMgr => new DBChampionManager(new LoLContext());
+        public IChampionsManager ChampionsMgr => new DBChampionManager();
 
-        public ISkinsManager SkinsMgr => throw new NotImplementedException();
+        public ISkinsManager SkinsMgr => new DBSkinManager();
 
         public IRunesManager RunesMgr => throw new NotImplementedException();
 

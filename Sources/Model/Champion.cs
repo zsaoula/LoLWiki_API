@@ -6,7 +6,7 @@ using System.Text;
 namespace Model;
 public class Champion : IEquatable<Champion>
 {
-    //rjt id
+    public int Id { get; set; }
     public string Name
     {
         get => name;
@@ -135,8 +135,13 @@ public class Champion : IEquatable<Champion>
     public override int GetHashCode()
         => Name.GetHashCode() % 997;
 
-    public bool Equals(Champion? other)
-        => Name.Equals(other?.Name);
+    //public bool Equals(Champion? other)
+    //{
+    //    if(other?.Id == 0 || this.Id == 0) return false;
+    //    return Id == other?.Id;
+    //}
+
+    public bool Equals(Champion? other) => Name.Equals(other?.Name);
 
     public override string ToString()
     {

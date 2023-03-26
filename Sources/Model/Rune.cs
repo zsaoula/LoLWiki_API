@@ -4,7 +4,9 @@ namespace Model
 {
 	public class Rune : IEquatable<Rune>
 	{
-		public string Name
+        public int Id { get; set; }
+
+        public string Name
 		{
 			get => name;
 			private init

@@ -1,14 +1,15 @@
 ﻿using Model;
+using WebAPI.DTO;
 
 namespace WebAPI.Converter
 {
     public static class LargeImageConverter
     {
-        public static LargeImageDTO toDTO(this LargeImage image)
+        public static LargeImageDTO toDTO(this LargeImage? image)
         {
             return new LargeImageDTO()
             {
-                Base64 = image.Base64,
+                Base64 = image?.Base64,
             };
         }
 

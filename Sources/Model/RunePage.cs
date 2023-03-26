@@ -5,7 +5,9 @@ namespace Model
 {
 	public partial class RunePage
 	{
-		public string Name
+        public int Id { get; set; }
+
+        public string Name
 		{
 			get => name;
 			private init

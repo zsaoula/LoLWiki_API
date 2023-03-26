@@ -1,6 +1,6 @@
 ﻿using static Model.RunePage;
 
-namespace WebAPI
+namespace WebAPI.DTO
 {
     public partial class RunePageDTO
     {

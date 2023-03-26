@@ -1,4 +1,4 @@
-﻿namespace WebAPI
+﻿namespace WebAPI.DTO
 {
     public class ChampionDTO
     {
@@ -7,10 +7,10 @@
         public string Bio { get; set; }
         public string Icon { get; set; }
         public string Class { get; set; }
-        public LargeImageDTO Image { get; set; }
-        public Dictionary<string, int> Characteristics { get; set; }
-        public List<SkinDTO> Skins { get; set; }
-        public HashSet<SkillDTO> Skills { get; set; }
+        public LargeImageDTO? Image { get; set; }
+        public Dictionary<string, int>? Characteristics { get; set; }
+        public List<SkinDTO>? Skins { get; set; }
+        public HashSet<SkillDTO>? Skills { get; set; }
 
         public ChampionDTO()
         {

@@ -3,7 +3,9 @@ namespace Model
 {
 	public class LargeImage : IEquatable<LargeImage>
 	{
-		public string Base64 { get; set; }
+        public int Id { get; set; }
+
+        public string Base64 { get; set; }
 
 		public LargeImage(string base64)
 		{

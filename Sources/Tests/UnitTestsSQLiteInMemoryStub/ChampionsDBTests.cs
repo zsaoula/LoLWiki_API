@@ -44,7 +44,7 @@ namespace UnitTestsSQLiteInMemoryStub
 
                 string nameToFind = "o";
                 Assert.Equal(2, context.champions.Where(c => c.Name.ToLower().Contains(nameToFind)).Count());
-                nameToFind = "lo";
+                nameToFind = "sa";
                 Assert.Equal(1, context.champions.Where(c => c.Name.ToLower().Contains(nameToFind)).Count());
                 var lo = context.champions.Where(n => n.Name.ToLower().Contains(nameToFind)).First();
                 lo.Name = "Choro";

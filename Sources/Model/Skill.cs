@@ -4,7 +4,9 @@ namespace Model
 {
 	public class Skill : IEquatable<Skill>
 	{
-		public SkillType Type { get; private set; }
+        public int Id { get; set; }
+
+        public SkillType Type { get; private set; }
 
 		public string Name
 		{

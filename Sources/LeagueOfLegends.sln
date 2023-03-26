@@ -37,7 +37,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebAPI", "WebAPI\WebAPI.csp
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ConsommationAPI", "ConsommationAPI\ConsommationAPI.csproj", "{F5435180-B934-4FDA-9EA8-4230072296B9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestDBDataManagerChampion", "Tests\TestDBDataManagerChampion\TestDBDataManagerChampion.csproj", "{EE7FBAFF-165F-4639-BF9C-CCCD6BCD7AC3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestDBDataManagerChampion", "Tests\TestDBDataManagerChampion\TestDBDataManagerChampion.csproj", "{EE7FBAFF-165F-4639-BF9C-CCCD6BCD7AC3}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LolApp", "..\..\MAWILoL\EntityFramework_LoL-master\entityframework_lol\Sources\LolApp\LolApp.csproj", "{0C898A04-092A-49AA-BE65-8AE818A2AF50}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ViewModels", "..\..\MAWILoL\EntityFramework_LoL-master\entityframework_lol\Sources\ViewModels\ViewModels.csproj", "{71D75F31-AA1B-4D3A-9DA6-7E283B5A9D87}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -101,6 +105,15 @@ Global
 		{EE7FBAFF-165F-4639-BF9C-CCCD6BCD7AC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EE7FBAFF-165F-4639-BF9C-CCCD6BCD7AC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EE7FBAFF-165F-4639-BF9C-CCCD6BCD7AC3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C898A04-092A-49AA-BE65-8AE818A2AF50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C898A04-092A-49AA-BE65-8AE818A2AF50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C898A04-092A-49AA-BE65-8AE818A2AF50}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{0C898A04-092A-49AA-BE65-8AE818A2AF50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C898A04-092A-49AA-BE65-8AE818A2AF50}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71D75F31-AA1B-4D3A-9DA6-7E283B5A9D87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71D75F31-AA1B-4D3A-9DA6-7E283B5A9D87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71D75F31-AA1B-4D3A-9DA6-7E283B5A9D87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71D75F31-AA1B-4D3A-9DA6-7E283B5A9D87}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
